@@ -159,6 +159,13 @@ export default async function PackagesPage({
                       </span>
                       <span className="text-sm text-ink-700"> {tCommon("perPerson")}</span>
                     </p>
+                    {pkg.individualPricePerPerson && (
+                      <p className="mt-1 text-sm text-ink-700">
+                        {l === "es"
+                          ? `Desde $${pkg.priceFromPerPerson} por persona reservando en grupo. Reserva individual: $${pkg.individualPricePerPerson} por persona.`
+                          : `Starting at $${pkg.priceFromPerPerson} per person when booked as a group. Individual booking: $${pkg.individualPricePerPerson} per person.`}
+                      </p>
+                    )}
 
                     <CTAButton
                       href={whatsappLink(

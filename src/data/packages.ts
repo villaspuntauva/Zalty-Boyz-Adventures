@@ -15,6 +15,8 @@ export type Package = {
    * ~10% bundle discount.
    */
   priceFromPerPerson: number;
+  /** Optional per-person price when booking solo (priceFromPerPerson is then the group rate). */
+  individualPricePerPerson?: number;
   /** Card photo — reuses a tour/lesson photo rather than a copy of it. */
   image: string;
 };
@@ -37,7 +39,9 @@ export const packages: Package[] = [
     includesTourSlugs: ["massage"],
     includesSurfLessons: true,
     // Surf lesson $60 + massage $85 = $145
-    priceFromPerPerson: 130,
+    // Group rate $145 pp; individual booking $155 pp
+    priceFromPerPerson: 145,
+    individualPricePerPerson: 155,
     image: "/images/surf-lessons/surf-lesson-puerto-viejo-5.jpg",
   },
   {
@@ -52,22 +56,26 @@ export const packages: Package[] = [
     includesTourSlugs: ["waterfall-tour", "massage"],
     includesSurfLessons: true,
     // Surf $60 + waterfall $45 + massage $85 = $190
-    priceFromPerPerson: 170,
+    // Group rate $190 pp; individual booking $200 pp
+    priceFromPerPerson: 190,
+    individualPricePerPerson: 200,
     image: "/images/tours/waterfall-tour-puerto-viejo-2.jpg",
   },
   {
     slug: "full-week-explorer",
     name: { en: "Full Week Explorer", es: "Explorador de Semana Completa" },
     shortDescription: {
-      en: "A full week combining surf lessons, kayak or paddle board, a night tour with exotic fruit tasting, and a waterfall hike — with rest days built in.",
-      es: "Una semana completa que combina clases de surf, kayak o paddle board, un tour nocturno con degustación de frutas exóticas y una cascada — con días de descanso incluidos.",
+      en: "Five days combining 3 surf lessons, a kayak tour, a night tour with exotic fruit tasting, a waterfall hike, and a massage.",
+      es: "Cinco días que combinan 3 clases de surf, un tour en kayak, un tour nocturno con degustación de frutas exóticas, una caminata a la cascada y un masaje.",
     },
-    durationLabel: { en: "5 days – 1 week", es: "5 días – 1 semana" },
+    durationLabel: { en: "5 days", es: "5 días" },
     goodFor: { en: "Travelers who want to see it all", es: "Viajeros que quieren verlo todo" },
     includesTourSlugs: ["kayak-tour", "night-tour", "waterfall-tour", "massage"],
     includesSurfLessons: true,
-    // 3 surf lessons $180 + kayak $50 + night $45 + waterfall $45 + massage $85 = $405
-    priceFromPerPerson: 365,
+    // Group: 3 surf lessons (3 × $60 = $180) + kayak $50 + night $45 + waterfall $45 + massage $85 = $405
+    // Individual: 3 surf lessons (3 × $65 = $195) + same tours & massage = $420
+    priceFromPerPerson: 405,
+    individualPricePerPerson: 420,
     image: "/images/tours/kayak-tour-puerto-viejo-2.jpg",
   },
 ];
