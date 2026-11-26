@@ -4,8 +4,9 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 // Content-Security-Policy is intentionally conservative. Loosen only for
-// specific, known third parties (Google Analytics is allowed below; it only
-// loads after cookie consent — see src/components/CookieConsent.tsx)
+// specific, known third parties (Google Tag Manager / Analytics are allowed
+// below; GTM loads on every page with Consent Mode storage denied until the
+// visitor accepts — see src/app/[locale]/layout.tsx and CookieConsent.tsx)
 // and prefer nonces/hashes over broad 'unsafe-inline' when that day comes.
 // Dev mode needs 'unsafe-eval' for Turbopack/webpack HMR — never ship that
 // to production.

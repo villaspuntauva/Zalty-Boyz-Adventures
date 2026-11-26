@@ -11,7 +11,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { CookieConsent } from "@/components/CookieConsent";
 import { siteGraphSchema } from "@/lib/schema";
 import { siteUrl, business } from "@/lib/business";
+import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 import "../globals.css";
+
+/** Google Tag Manager container ID. */
+const GTM_ID = "GTM-TXFD2RVN";
 
 const bodyFont = Inter({
   variable: "--font-body",
@@ -82,6 +86,28 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${bodyFont.variable} ${headingFont.variable} h-full antialiased`}
     >
+      <head>
+        {/* Google tag (GTM container) — on every page. Consent Mode defaults
+            run first: storage is denied until the visitor clicks Accept in
+            the cookie banner (CookieConsent sends the "update"), so GTM's
+            tags set no cookies before consent, as the cookie policy says. */}
+        <script
+          id="gtm-consent-default"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = window.gtag || gtag;
+var zbConsent = null;
+try { zbConsent = localStorage.getItem("${CONSENT_STORAGE_KEY}"); } catch (e) {}
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: zbConsent === 'granted' ? 'granted' : 'denied' });
+gtag('js', new Date());`,
+          }}
+        />
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-sand-50 font-sans text-ink-900">
         <a href="#main-content" className="skip-link">
           {t("skipToContent")}
